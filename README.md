@@ -64,8 +64,7 @@ Para pagamento negado, crie outro pedido com chave nova e envie `{"aprovar":fals
 - `pedidos` contém `canal_pedido` obrigatório, status, chave idempotente e referência ao cliente/unidade. Itens guardam preço histórico.
 - `pagamentos` registra decisão do mock, sem receber cartão, CPF ou outros dados financeiros.
 - `movimentacoes_estoque`, `movimentacoes_pontos` e `auditorias` registram rastreabilidade operacional.
-- **Fidelidade:** consentimento explícito, resgate de 100 pontos por R$5 na criação, crédito de 1 ponto a cada R$1 do pedido entregue. Pontos não são concedidos sem consentimento.
-- **Campanhas:** modeladas como evolução planejada (ver `docs/decisoes.md`), não implementadas no MVP.
+- **Fidelidade:** consentimento explícito, resgate de 100 pontos por R$5 na criação, crédito de 1 ponto a cada R$1 do pedido entregue. Pontos não são concedidos
 
 ## Endpoints
 
