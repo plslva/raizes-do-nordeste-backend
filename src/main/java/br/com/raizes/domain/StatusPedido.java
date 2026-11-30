@@ -1,0 +1,2 @@
+package br.com.raizes.domain;
+public enum StatusPedido { AGUARDANDO_PAGAMENTO, PAGAMENTO_RECUSADO, PAGO, EM_PREPARO, PRONTO, ENTREGUE, CANCELADO }

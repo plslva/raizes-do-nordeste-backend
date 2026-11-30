@@ -1,0 +1,19 @@
+digraph ER {
+ graph [label="DER - PK, FK e cardinalidades",labelloc=t,fontsize=20,fontname="DejaVu Sans",ranksep=0.85,nodesep=0.45, splines=ortho];
+ node [shape=record,fontname="DejaVu Sans",fontsize=10,style="rounded,filled",fillcolor="#eef5f8",color="#355c74"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#416377",arrowsize=0.6];
+ usuarios [label="{USUARIOS|PK id |nome, email UNIQUE|senha_hash, role|consentimento, pontos_saldo}"];
+ unidades [label="{UNIDADES|PK id|nome, cidade, uf|ativa}"];
+ produtos [label="{PRODUTOS|PK id|nome, descricao, ativo}"];
+ cardapios [label="{CARDAPIOS|PK id|FK unidade_id, produto_id|preco, disponivel|vigencia; UNIQUE(unidade,produto)}"];
+ estoques [label="{ESTOQUES|PK id|FK unidade_id, produto_id|quantidade, versao|UNIQUE(unidade,produto)}"];
+ pedidos [label="{PEDIDOS|PK id|FK cliente_id, unidade_id|canal_pedido, status, total|idempotency_key UNIQUE|pontos_resgatados}"];
+ itens [label="{ITENS_PEDIDO|PK id|FK pedido_id, produto_id|quantidade, preco_unitario|subtotal}"];
+ pagamentos [label="{PAGAMENTOS|PK id|FK pedido_id UNIQUE|status, transacao_externa}"];
+ mov_estoque [label="{MOVIMENTACOES_ESTOQUE|PK id|FK estoque_id|tipo, quantidade, pedido_id}"];
+ mov_pontos [label="{MOVIMENTACOES_PONTOS|PK id|FK cliente_id|pedido_id, delta, motivo}"];
+ auditoria [label="{AUDITORIAS|PK id|usuario_id, acao|recurso, recurso_id, data}"];
+ usuarios -> pedidos [label="1:N"];unidades -> pedidos [label="1:N"];pedidos -> itens [label="1:N"];produtos -> itens [label="1:N"];
+ pedidos -> pagamentos [label="1:0..1"];unidades -> cardapios [label="1:N"];produtos -> cardapios [label="1:N"];
+ unidades -> estoques [label="1:N"];produtos -> estoques [label="1:N"];estoques -> mov_estoque [label="1:N"];usuarios -> mov_pontos [label="1:N"];
+}

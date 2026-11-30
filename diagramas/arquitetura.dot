@@ -1,0 +1,13 @@
+digraph A {
+ graph [label="Arquitetura de camadas | Monolito modular",labelloc=t,fontsize=20,fontname="DejaVu Sans",ranksep=0.9,nodesep=0.5,rankdir=TB];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#edf3f7",color="#38617a",margin=0.2];
+ canais [label="Clientes: APP | TOTEM | BALCAO | PICKUP | WEB",fillcolor="#dfeef1"];
+ api [label="API REST (Controllers, DTOs, validacao, Swagger)"];
+ seguranca [label="Seguranca (JWT, roles, autorizacao)"];
+ aplicacao [label="Application (Auth, Pedido, Estoque, Pagamento, Fidelidade)"];
+ dominio [label="Domain (entidades, estados, regras)"];
+ infra [label="Infrastructure (JPA / Flyway / auditoria)"];
+ mysql [label="MySQL 8.4 - persistencia relacional",fillcolor="#fff3d8"];
+ mock [label="Gateway de pagamento SIMULADO (sem cobranca real)",fillcolor="#fff3d8"];
+ canais->api;api->seguranca;seguranca->aplicacao;aplicacao->dominio;aplicacao->infra;infra->mysql;aplicacao->mock [style=dashed,label="resultado de teste"];
+}

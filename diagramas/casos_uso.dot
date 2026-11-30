@@ -1,0 +1,11 @@
+digraph UC {
+ graph [label="Casos de uso | Raizes do Nordeste",labelloc=t,fontsize=20,fontname="DejaVu Sans",ranksep=0.7,nodesep=0.4, bgcolor=white];
+ node [fontname="DejaVu Sans",fontsize=10];edge [fontname="DejaVu Sans",color="#37617b",arrowsize=0.6];
+ cliente [label="Cliente\n(APP/Web/Totem)",shape=box,style=rounded];atendente [label="Atendente\n(Balcao)",shape=box,style=rounded];cozinha [label="Cozinha",shape=box,style=rounded];gerente [label="Gerente/Administrador",shape=box,style=rounded];gateway [label="Gateway externo\n(mock)",shape=box,style=rounded];
+ subgraph cluster_sistema {label="Sistema de pedidos e operacao";color="#b9d2dd";style=rounded;
+   cadastro [label="Cadastro/Login",shape=ellipse];cardapio [label="Consultar cardapio\npor unidade",shape=ellipse];pedido [label="Criar pedido\n+ canal de origem",shape=ellipse];pagamento [label="Solicitar pagamento\nmock",shape=ellipse];consultar [label="Consultar status",shape=ellipse];status [label="Atualizar cozinha\ne entrega",shape=ellipse];estoque [label="Movimentar estoque\npor unidade",shape=ellipse];auditoria [label="Consultar auditoria",shape=ellipse];fidelidade [label="Consentir e usar pontos",shape=ellipse];
+ }
+ cliente->cadastro;cliente->cardapio;cliente->pedido;cliente->consultar;cliente->fidelidade;
+ atendente->pedido;atendente->estoque;cozinha->status;gerente->estoque;gerente->auditoria;
+ pedido->pagamento [style=dashed,label="inclui"];pagamento->gateway [style=dashed,label="mock"];
+}

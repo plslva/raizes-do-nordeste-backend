@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: raizes-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/raizesdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:raizes}
+    password: ${SPRING_DATASOURCE_PASSWORD:raizes_local_only}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:ALTERE_ESTE_SEGREDO_COM_48_BYTES_ALEATORIOS_MINIMO_32_CARACTERES}
+    expiration-minutes: 480
+  seed:
+    admin-password: ${APP_SEED_ADMIN_PASSWORD:TroqueEstaSenha123!}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

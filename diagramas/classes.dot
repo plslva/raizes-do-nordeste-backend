@@ -1,0 +1,17 @@
+digraph CL {
+ graph [label="Diagrama de classes de dominio",labelloc=t,fontsize=19,fontname="DejaVu Sans",ranksep=0.8,nodesep=0.5];
+ node [shape=record,fontname="DejaVu Sans",fontsize=10,style="rounded,filled",fillcolor="#f1f7f7",color="#416783"];
+ edge [fontname="DejaVu Sans",color="#456e80",fontsize=9];
+ usuario [label="{Usuario|id, nome, email, senhaHash|role, consentimento, pontosSaldo}"];
+ unidade [label="{Unidade|id, nome, cidade, uf|ativa}"];
+ produto [label="{Produto|id, nome, descricao|ativo}"];
+ cardapio [label="{CardapioUnidade|preco, disponivel|inicioVigencia, fimVigencia|vigente(): boolean}"];
+ estoque [label="{Estoque|unidade, produto|quantidade, versao}"];
+ pedido [label="{Pedido|cliente, unidade, itens|canalPedido, status, total|adicionar(item)}"];
+ item [label="{ItemPedido|produto, quantidade|precoUnitario, subtotal}"];
+ pagamento [label="{Pagamento|pedido, status|transacaoExterna, mensagem}"];
+ servico [label="{PedidoService|criar(req,key)|detalhar(id)|listar(canal,status)|mudarStatus(id,status)}",fillcolor="#d9edf2"];
+ servicoEst [label="{EstoqueService|reservar(...)|devolver(...)|entrada(...), saida(...)}",fillcolor="#d9edf2"];
+ usuario->pedido [label="cliente 1:N"];unidade->pedido [label="1:N"];pedido->item [label="1:N"];item->produto [label="N:1"];pedido->pagamento [label="1:0..1"];unidade->cardapio;produto->cardapio;unidade->estoque;produto->estoque;
+ servico->pedido [style=dashed];servico->servicoEst [style=dashed];
+}

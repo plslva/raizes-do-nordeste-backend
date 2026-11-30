@@ -1,0 +1,13 @@
+digraph S {
+ graph [label="Fluxo critico: pedido -> pagamento -> status",labelloc=t,fontsize=19,fontname="DejaVu Sans",ranksep=0.5,nodesep=0.5];
+ node [fontname="DejaVu Sans",fontsize=10,shape=box,style="rounded,filled",fillcolor="#f2f7f9",color="#52718a"];
+ A [label="1. Cliente envia pedido + canal + Idempotency-Key"];
+ B [label="2. JWT/role + validacao do cardapio e unidade"];
+ C [label="3. Bloqueio de estoque e persistencia transacional"];
+ D [label="4. Pedido AGUARDANDO_PAGAMENTO"];
+ E [label="5. Integracao MOCK simula aprovacao/recusa"];
+ F [label="6A. APROVADO -> PAGO -> EM_PREPARO -> PRONTO -> ENTREGUE",fillcolor="#e4f3df"];
+ G [label="6B. RECUSADO -> PAGAMENTO_RECUSADO + devolucao estoque",fillcolor="#fff0e7"];
+ H [label="7. Auditoria, consulta por canal e respostas padronizadas"];
+ A->B->C->D->E;E->F [label="sim"];E->G [label="nao"];F->H;G->H;
+}
